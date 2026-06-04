@@ -17,6 +17,10 @@ public class Comanda implements Comparable<Comanda> {
         this.produse = produse;
     }
 
+    public static void setIdCounter(int idCounter) {
+        Comanda.idCounter = idCounter;
+    }
+
     private double calculeazaTotal() {
         return produse.stream().mapToDouble(Produs::getPret).sum();
     }

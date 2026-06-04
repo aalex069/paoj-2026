@@ -5,6 +5,7 @@ import com.pao.project.foodDelivery.model.Client;
 import com.pao.project.foodDelivery.model.Curier;
 import com.pao.project.foodDelivery.model.StatusCurier;
 import com.pao.project.foodDelivery.model.Utilizator;
+import com.pao.project.foodDelivery.repository.UtilizatorRepository;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,6 +15,7 @@ import java.util.stream.Collectors;
 public class UtilizatorService {
 
     private final List<Utilizator> utilizatori = new ArrayList<>();
+    private final UtilizatorRepository utilizatorRepository = new UtilizatorRepository();
 
     private UtilizatorService() {
     }
@@ -35,6 +37,14 @@ public class UtilizatorService {
 
         utilizatori.add(u);
         System.out.println("Utilizatorul " + u.getNume() + " a fost inregistrat.");
+
+        try {
+            utilizatorRepository.save(u);
+            System.out.println("Utilizatorul a fost salvat cu succes in baza de date.");
+            AuditService.getInstance().log("inregistrare_utilizator");
+        } catch (Exception e) {
+            System.err.println("Nu s-a putut salva utilizatorul in baza de date: " + e.getMessage());
+        }
     }
 
     public List<Utilizator> getUtilizatori() {
