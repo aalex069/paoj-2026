@@ -101,8 +101,6 @@ public class LivrareRepository implements Repository<Livrare, Integer> {
     }
 
     public List<String> obtineDetaliiCompleteLivrari() {
-        // Am adăugat TRIM() pentru a scăpa de eventuale spații goale
-        // și am asigurat potrivirea tipurilor de date
         String sql = "SELECT l.comanda_id, u.nume AS nume_curier, c.restaurant_nume, l.status_livrare " +
                 "FROM livrari l " +
                 "LEFT JOIN comenzi c ON TRIM(l.comanda_id) = TRIM(c.id) " +
@@ -114,7 +112,6 @@ public class LivrareRepository implements Repository<Livrare, Integer> {
              java.sql.ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                // Debug: vedem ce se întoarce la fiecare pas
                 String curier = rs.getString("nume_curier");
                 String restaurant = rs.getString("restaurant_nume");
 

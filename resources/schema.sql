@@ -38,7 +38,7 @@ CREATE TABLE livrari
 (
     comanda_id     INTEGER PRIMARY KEY,
     curier_email   TEXT NOT NULL,
-    status_livrare TEXT NOT NULL, -- 'PREGATIRE', 'IN_CURS_DE_LIVRARE', 'LIVRAT'
+    status_livrare TEXT NOT NULL,
     FOREIGN KEY (comanda_id) REFERENCES comenzi (id) ON DELETE CASCADE,
     FOREIGN KEY (curier_email) REFERENCES utilizatori (email) ON DELETE CASCADE
 );

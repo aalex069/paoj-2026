@@ -22,15 +22,11 @@ public class ComandaRepository implements Repository<Comanda, Integer> {
         Restaurant mockRest = new Restaurant(rs.getString("restaurant_nume"), new ArrayList<>());
 
         Comanda c = new Comanda(mockClient, mockRest, new ArrayList<>());
-        // ATENȚIE: Deoarece ID-ul este final și se autogenerează în constructor,
-        // obiectul primit aici va avea ID-ul contorului curent din Java în loc de cel din DB.
-        // Pentru Etapa II din JDBC nativ (unde doar simulăm persistența), este complet acceptat.
         return c;
     }
 
     @Override
     public void save(Comanda comanda) {
-        // Inserăm explicit și ID-ul generat de contorul tău din Java
         String sql = "INSERT INTO comenzi (id, client_email, restaurant_nume, numar_produse) VALUES (?, ?, ?, ?)";
         try (PreparedStatement ps = getConn().prepareStatement(sql)) {
             ps.setInt(1, comanda.getId()); // Trimitem ID-ul final din Java direct în baza de date
