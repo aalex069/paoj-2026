@@ -29,7 +29,7 @@ public class ComandaRepository implements Repository<Comanda, Integer> {
     public void save(Comanda comanda) {
         String sql = "INSERT INTO comenzi (id, client_email, restaurant_nume, numar_produse) VALUES (?, ?, ?, ?)";
         try (PreparedStatement ps = getConn().prepareStatement(sql)) {
-            ps.setInt(1, comanda.getId()); // Trimitem ID-ul final din Java direct în baza de date
+            ps.setInt(1, comanda.getId());
             ps.setString(2, comanda.getClient().getEmail());
             ps.setString(3, comanda.getRestaurant().getNume());
             ps.setInt(4, comanda.getProduse().size());
@@ -116,7 +116,6 @@ public class ComandaRepository implements Repository<Comanda, Integer> {
 
     public List<String> obtineIstoricComenziClient(String clientEmail) {
         List<String> rezultate = new java.util.ArrayList<>();
-        // JOIN curat folosind numele restaurantului ca cheie și citirea directă a coloanei numar_produse
         String sql = "SELECT c.id, r.nume, c.numar_produse " +
                 "FROM comenzi c " +
                 "JOIN restaurante r ON c.restaurant_nume = r.nume " +
